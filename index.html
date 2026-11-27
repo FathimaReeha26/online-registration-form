@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Application &amp; Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+            crossorigin="anonymous"></script>
+</head>
+<body>
+    <main class="container">
+        <header class="page-header no-print">
+            <h1>Online Application &amp; Registration</h1>
+            <p>Complete the form below to submit your application and view your formatted registration receipt.</p>
+        </header>
+
+        <!-- Application Form Card -->
+        <section id="form-section" class="card">
+            <div id="form-alert" class="alert-banner error" role="alert"></div>
+
+            <form id="registration-form" action="submit.php" method="POST" novalidate>
+                <!-- Section 1: Personal Information -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <span class="section-badge">1</span>
+                        Personal Information
+                    </h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="full_name">Full Name <span class="required">*</span></label>
+                            <input type="text" id="full_name" name="full_name" placeholder="e.g., Jane Doe" required>
+                            <span class="error-msg" data-for="full_name"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" placeholder="e.g., jane.doe@example.com" required>
+                            <span class="error-msg" data-for="email"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number <span class="required">*</span></label>
+                            <input type="tel" id="phone" name="phone" placeholder="e.g., +1 555 123 4567" required>
+                            <span class="error-msg" data-for="phone"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dob">Date of Birth <span class="required">*</span></label>
+                            <input type="date" id="dob" name="dob" required>
+                            <span class="error-msg" data-for="dob"></span>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Gender <span class="required">*</span></label>
+                            <div class="inline-options">
+                                <label class="option-label">
+                                    <input type="radio" name="gender" value="Female"> Female
+                                </label>
+                                <label class="option-label">
+                                    <input type="radio" name="gender" value="Male"> Male
+                                </label>
+                                <label class="option-label">
+                                    <input type="radio" name="gender" value="Non-binary"> Non-binary
+                                </label>
+                                <label class="option-label">
+                                    <input type="radio" name="gender" value="Prefer not to say"> Prefer not to say
+                                </label>
+                            </div>
+                            <span class="error-msg" data-for="gender"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Program & Background -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <span class="section-badge">2</span>
+                        Program &amp; Academic Details
+                    </h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="program">Program / Course <span class="required">*</span></label>
+                            <select id="program" name="program" required>
+                                <option value="">-- Select a Program --</option>
+                                <option value="Full-Stack Web Development">Full-Stack Web Development</option>
+                                <option value="Data Science & Analytics">Data Science &amp; Analytics</option>
+                                <option value="Cloud & DevOps Engineering">Cloud &amp; DevOps Engineering</option>
+                                <option value="UI/UX Product Design">UI/UX Product Design</option>
+                                <option value="Cybersecurity Fundamentals">Cybersecurity Fundamentals</option>
+                            </select>
+                            <span class="error-msg" data-for="program"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="qualification">Highest Qualification <span class="required">*</span></label>
+                            <select id="qualification" name="qualification" required>
+                                <option value="">-- Select Qualification --</option>
+                                <option value="High School / Diploma">High School / Diploma</option>
+                                <option value="Associate Degree">Associate Degree</option>
+                                <option value="Bachelor's Degree">Bachelor's Degree</option>
+                                <option value="Master's Degree">Master's Degree</option>
+                                <option value="Doctorate / PhD">Doctorate / PhD</option>
+                            </select>
+                            <span class="error-msg" data-for="qualification"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="study_mode">Preferred Study Mode <span class="required">*</span></label>
+                            <div class="inline-options">
+                                <label class="option-label">
+                                    <input type="radio" name="study_mode" value="Full-Time"> Full-Time
+                                </label>
+                                <label class="option-label">
+                                    <input type="radio" name="study_mode" value="Part-Time"> Part-Time
+                                </label>
+                                <label class="option-label">
+                                    <input type="radio" name="study_mode" value="Online"> Online
+                                </label>
+                            </div>
+                            <span class="error-msg" data-for="study_mode"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Areas of Interest</label>
+                            <div class="inline-options">
+                                <label class="option-label">
+                                    <input type="checkbox" name="interests[]" value="HTML/CSS"> HTML/CSS
+                                </label>
+                                <label class="option-label">
+                                    <input type="checkbox" name="interests[]" value="JavaScript"> JavaScript
+                                </label>
+                                <label class="option-label">
+                                    <input type="checkbox" name="interests[]" value="PHP"> PHP
+                                </label>
+                                <label class="option-label">
+                                    <input type="checkbox" name="interests[]" value="Databases"> Databases
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Contact Address & Statement -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <span class="section-badge">3</span>
+                        Address &amp; Statement
+                    </h2>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label for="address">Street Address <span class="required">*</span></label>
+                            <input type="text" id="address" name="address" placeholder="123 Main Street, Apt 4B" required>
+                            <span class="error-msg" data-for="address"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="city">City <span class="required">*</span></label>
+                            <input type="text" id="city" name="city" placeholder="e.g., Austin" required>
+                            <span class="error-msg" data-for="city"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="postal_code">Postal / ZIP Code <span class="required">*</span></label>
+                            <input type="text" id="postal_code" name="postal_code" placeholder="e.g., 78701" required>
+                            <span class="error-msg" data-for="postal_code"></span>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="statement">Statement of Purpose / Notes</label>
+                            <textarea id="statement" name="statement" maxlength="500"
+                                      placeholder="Briefly describe your goals or any additional information..."></textarea>
+                            <div class="char-count"><span id="statement-count">0</span> / 500 characters</div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="option-label">
+                                <input type="checkbox" id="terms" name="terms" value="1">
+                                I confirm that the information provided is accurate and complete. <span class="required">*</span>
+                            </label>
+                            <span class="error-msg" data-for="terms"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" id="reset-btn" class="btn btn-secondary">Clear Form</button>
+                    <button type="submit" id="submit-btn" class="btn btn-primary">Submit Application</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Formatted Registration Output Card (Shown on Success) -->
+        <section id="result-section" class="card" aria-live="polite">
+            <div class="success-banner">
+                <div class="success-banner-text">
+                    <h2>Application Submitted Successfully</h2>
+                    <p>Your registration details have been recorded and formatted below.</p>
+                </div>
+                <div class="ref-badge">
+                    <span>Reference ID</span>
+                    <strong id="res-ref-id">--</strong>
+                </div>
+            </div>
+
+            <div id="result-content"></div>
+
+            <div class="form-actions no-print">
+                <button type="button" id="new-app-btn" class="btn btn-secondary">Submit Another Application</button>
+                <button type="button" id="print-btn" class="btn btn-success">Print / Save as PDF</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
