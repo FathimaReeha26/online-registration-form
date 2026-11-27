@@ -9,6 +9,10 @@ $(function () {
     const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const NAME_REGEX = /^[A-Za-z\s]{2,60}$/;
     const MOBILE_REGEX = /^[6-9]\d{9}$/;
+    const prefersReducedMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let lastIdeaLength = 0;
 
     /**
      * Escape HTML entities before inserting user-supplied text into DOM.
@@ -26,6 +30,22 @@ $(function () {
     }
 
     /**
+     * Trigger horizontal shake animation on an invalid field for 400ms.
+     */
+    function triggerShake($el) {
+        if (!$el.length || prefersReducedMotion) {
+            return;
+        }
+        $el.removeClass('shake');
+        // Force reflow so consecutive shakes replay cleanly
+        void $el[0].offsetWidth;
+        $el.addClass('shake');
+        setTimeout(function () {
+            $el.removeClass('shake');
+        }, 400);
+    }
+
+    /**
      * Display or clear an inline error for a specific field.
      */
     function setFieldError(fieldName, message) {
@@ -35,6 +55,8 @@ $(function () {
         if (message) {
             $errorEl.text(message);
             $inputEl.addClass('field-invalid').attr('aria-invalid', 'true');
+            const $shakeTarget = fieldName === 'skills' ? $('#skills-group') : $inputEl;
+            triggerShake($shakeTarget);
         } else {
             $errorEl.text('');
             $inputEl.removeClass('field-invalid').removeAttr('aria-invalid');
@@ -47,26 +69,61 @@ $(function () {
     function clearAllErrors() {
         $('.error-text').text('');
         $('.field-invalid').removeClass('field-invalid').removeAttr('aria-invalid');
+        $('.shake').removeClass('shake');
         $generalError.prop('hidden', true).text('');
     }
 
     /**
-     * Show or hide member blocks based on selected team size (2, 3, or 4).
+     * Smoothly scroll to the top of a target element.
      */
-    function updateMemberBlocks() {
+    function smoothScrollTo($target) {
+        if (!$target.length) {
+            return;
+        }
+        const top = Math.max(0, $target.offset().top - 20);
+        if (prefersReducedMotion) {
+            window.scrollTo(0, top);
+        } else {
+            $('html, body').stop(true).animate({ scrollTop: top }, 400);
+        }
+    }
+
+    /**
+     * Show or hide member blocks based on selected team size (2, 3, or 4).
+     * Uses slideDown/slideUp over 250ms when animate=true.
+     */
+    function updateMemberBlocks(animate) {
         const size = parseInt($teamSize.val(), 10) || 2;
+        const duration = (animate && !prefersReducedMotion) ? 250 : 0;
 
         $('.member-block').each(function () {
-            const memberNum = parseInt($(this).data('member'), 10);
-            const isVisible = memberNum <= size;
+            const $block = $(this);
+            const memberNum = parseInt($block.data('member'), 10);
+            const shouldShow = memberNum <= size;
 
-            $(this).prop('hidden', !isVisible);
-
-            if (!isVisible) {
+            if (shouldShow) {
+                if ($block.prop('hidden') || !$block.is(':visible')) {
+                    if (duration > 0) {
+                        $block.prop('hidden', false).hide().slideDown(duration);
+                    } else {
+                        $block.prop('hidden', false).show();
+                    }
+                }
+            } else {
                 // Clear errors on hidden member fields
                 setFieldError('member' + memberNum + '_name', '');
                 setFieldError('member' + memberNum + '_email', '');
                 setFieldError('member' + memberNum + '_skills', '');
+
+                if (!$block.prop('hidden')) {
+                    if (duration > 0) {
+                        $block.stop(true, true).slideUp(duration, function () {
+                            $block.prop('hidden', true);
+                        });
+                    } else {
+                        $block.hide().prop('hidden', true);
+                    }
+                }
             }
         });
     }
@@ -245,13 +302,79 @@ $(function () {
         $('#receipt-body').html(html);
     }
 
-    // Live character counter for project idea
+    /**
+     * Transition from form view to receipt view (250ms fadeOut -> 400ms fadeIn).
+     */
+    function showReceiptView() {
+        const outDuration = prefersReducedMotion ? 0 : 250;
+        const inDuration = prefersReducedMotion ? 0 : 400;
+
+        $formSection.fadeOut(outDuration, function () {
+            $formSection.prop('hidden', true);
+            $resultSection
+                .prop('hidden', false)
+                .removeClass('is-revealed')
+                .hide()
+                .addClass('is-revealed')
+                .attr('tabindex', '-1')
+                .fadeIn(inDuration, function () {
+                    $resultSection.focus({ preventScroll: true });
+                    smoothScrollTo($resultSection);
+                });
+        });
+    }
+
+    /**
+     * Transition from receipt view back to form view.
+     */
+    function showFormView() {
+        const outDuration = prefersReducedMotion ? 0 : 250;
+        const inDuration = prefersReducedMotion ? 0 : 400;
+
+        $resultSection.fadeOut(outDuration, function () {
+            $resultSection.prop('hidden', true).removeClass('is-revealed');
+            $formSection.prop('hidden', false).hide().fadeIn(inDuration, function () {
+                smoothScrollTo($formSection);
+            });
+        });
+    }
+
+    // Live character counter for project idea with brief scale bump at limit
     $('#project_idea').on('input', function () {
-        $('#idea-count').text($(this).val().length);
+        const len = $(this).val().length;
+        const $counter = $('#idea-count');
+        $counter.text(len);
+
+        if (len >= 300 && lastIdeaLength < 300 && !prefersReducedMotion) {
+            $counter.removeClass('limit-bump');
+            void $counter[0].offsetWidth;
+            $counter.addClass('limit-bump');
+            setTimeout(function () {
+                $counter.removeClass('limit-bump');
+            }, 260);
+        }
+        lastIdeaLength = len;
     });
 
-    // Update visible member blocks when team size changes
-    $teamSize.on('change', updateMemberBlocks);
+    // Animate member block visibility when team size changes
+    $teamSize.on('change', function () {
+        updateMemberBlocks(true);
+    });
+
+    // Pulse skill chip on check
+    $('#skills-group').on('change', 'input[type="checkbox"]', function () {
+        const $label = $(this).closest('.checkbox-item');
+        if ($(this).is(':checked')) {
+            $label.removeClass('is-checked');
+            void $label[0].offsetWidth;
+            $label.addClass('is-checked');
+            setTimeout(function () {
+                $label.removeClass('is-checked');
+            }, 260);
+        } else {
+            $label.removeClass('is-checked');
+        }
+    });
 
     // Clear field error on user input/change
     $form.on('input change', 'input, select, textarea', function () {
@@ -270,8 +393,9 @@ $(function () {
     $('#clear-btn').on('click', function () {
         $form[0].reset();
         clearAllErrors();
-        $('#idea-count').text('0');
-        updateMemberBlocks();
+        $('#idea-count').text('0').removeClass('limit-bump');
+        lastIdeaLength = 0;
+        updateMemberBlocks(false);
     });
 
     // Form submit via AJAX
@@ -284,7 +408,7 @@ $(function () {
             return;
         }
 
-        $submitBtn.prop('disabled', true).text('Submitting...');
+        $submitBtn.prop('disabled', true).addClass('loading').text('Submitting...');
 
         $.ajax({
             url: $form.attr('action'),
@@ -295,9 +419,7 @@ $(function () {
         .done(function (response) {
             if (response && response.success) {
                 renderReceipt(response);
-                $formSection.prop('hidden', true);
-                $resultSection.prop('hidden', false);
-                window.scrollTo({ top: 0 });
+                showReceiptView();
             } else {
                 $generalError.text('Registration could not be completed. Please review your entries.').prop('hidden', false);
             }
@@ -324,15 +446,13 @@ $(function () {
             }
         })
         .always(function () {
-            $submitBtn.prop('disabled', false).text('Register team');
+            $submitBtn.prop('disabled', false).removeClass('loading').text('Register team');
         });
     });
 
     // Receipt action buttons
     $('#edit-btn').on('click', function () {
-        $resultSection.prop('hidden', true);
-        $formSection.prop('hidden', false);
-        window.scrollTo({ top: 0 });
+        showFormView();
     });
 
     $('#print-btn').on('click', function () {
@@ -342,13 +462,12 @@ $(function () {
     $('#new-btn').on('click', function () {
         $form[0].reset();
         clearAllErrors();
-        $('#idea-count').text('0');
-        updateMemberBlocks();
-        $resultSection.prop('hidden', true);
-        $formSection.prop('hidden', false);
-        window.scrollTo({ top: 0 });
+        $('#idea-count').text('0').removeClass('limit-bump');
+        lastIdeaLength = 0;
+        updateMemberBlocks(false);
+        showFormView();
     });
 
     // Initialize member block visibility on page load
-    updateMemberBlocks();
+    updateMemberBlocks(false);
 });

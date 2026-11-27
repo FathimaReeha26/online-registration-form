@@ -1,20 +1,23 @@
 /* ==========================================================================
-   Hackathon Team Registration Stylesheet
+   Hackathon Team Registration Stylesheet (Dark Theme)
    ========================================================================== */
 
 :root {
     --indigo: #2b2d6e;
     --indigo-dark: #1f2154;
+    --indigo-accent: #818cf8;
     --coral: #ff6b5b;
-    --bg: #fafafa;
-    --surface: #ffffff;
-    --text: #1e293b;
-    --muted: #64748b;
-    --border: #cbd5e1;
-    --error: #dc2626;
-    --error-bg: #fef2f2;
+    --bg: #0b0e1a;
+    --surface: #13182b;
+    --surface-elevated: #1a2138;
+    --input-bg: #0f1424;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #2d3554;
+    --error: #f87171;
+    --error-bg: rgba(220, 38, 38, 0.14);
     --radius: 10px;
-    --shadow: 0 4px 16px rgba(43, 45, 110, 0.08);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
 *,
@@ -38,13 +41,167 @@ body {
     margin: 0 auto;
 }
 
-/* Header */
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+@keyframes headerFadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes floatCircle {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes chipPulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.06);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes fieldShake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+    20% {
+        transform: translateX(-6px);
+    }
+    40% {
+        transform: translateX(6px);
+    }
+    60% {
+        transform: translateX(-4px);
+    }
+    80% {
+        transform: translateX(4px);
+    }
+}
+
+@keyframes errorFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes receiptReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes statusPulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.08);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes counterBump {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.25);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Header with looping gradient shift & decorative floating circle */
 .page-header {
+    position: relative;
+    overflow: hidden;
+    padding: 1.75rem 2rem;
+    border-radius: var(--radius);
+    background: linear-gradient(120deg, var(--indigo) 0%, #3f3d8f 55%, var(--coral) 100%);
+    background-size: 200% 200%;
+    color: #ffffff;
     margin-bottom: 1.75rem;
+    box-shadow: var(--shadow);
+    animation:
+        headerFadeDown 450ms ease-out both,
+        gradientShift 12s ease-in-out infinite;
+}
+
+.page-header::after {
+    content: "";
+    position: absolute;
+    top: -24px;
+    right: -24px;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    pointer-events: none;
+    animation: floatCircle 6s ease-in-out infinite;
 }
 
 .page-header h1 {
-    color: var(--indigo);
+    position: relative;
+    z-index: 1;
+    color: #ffffff;
     font-size: 2rem;
     font-weight: 700;
     letter-spacing: -0.02em;
@@ -52,7 +209,9 @@ body {
 }
 
 .page-header p {
-    color: var(--muted);
+    position: relative;
+    z-index: 1;
+    color: rgba(255, 255, 255, 0.92);
     font-size: 1rem;
 }
 
@@ -61,23 +220,33 @@ body {
     font-weight: 700;
 }
 
-/* Cards */
+.page-header .required {
+    color: #ffd1cb;
+}
+
+/* Cards & Staggered Load Animation */
 .card {
     background: var(--surface);
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--border);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     padding: 1.5rem 1.75rem;
     margin-bottom: 1.5rem;
+    animation: fadeSlideUp 400ms ease-out both;
 }
 
+.card:nth-of-type(1) { animation-delay: 80ms; }
+.card:nth-of-type(2) { animation-delay: 160ms; }
+.card:nth-of-type(3) { animation-delay: 240ms; }
+.card:nth-of-type(4) { animation-delay: 320ms; }
+
 .card-title {
-    color: var(--indigo);
+    color: var(--indigo-accent);
     font-size: 1.2rem;
     font-weight: 700;
     margin-bottom: 1.15rem;
     padding-bottom: 0.5rem;
-    border-bottom: 2px solid #eef2ff;
+    border-bottom: 2px solid var(--border);
 }
 
 /* Grid */
@@ -115,14 +284,33 @@ textarea {
     font-size: 0.95rem;
     font-family: inherit;
     color: var(--text);
-    background-color: #ffffff;
+    background-color: var(--input-bg);
     border: 1.5px solid var(--border);
     border-radius: 7px;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 0 0 0 rgba(129, 140, 248, 0);
+    transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
 }
 
 textarea {
     resize: vertical;
+}
+
+/* Inputs: indigo accent border + 4px glow ring over 200ms on focus */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="url"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--indigo-accent);
+    box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.24);
 }
 
 /* Accessible visible focus outline */
@@ -130,14 +318,18 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 button:focus-visible {
-    outline: 3px solid var(--indigo);
+    outline: 3px solid var(--indigo-accent);
     outline-offset: 2px;
 }
 
-/* Error states */
+/* Error states + shake animation */
 .field-invalid {
     border-color: var(--error) !important;
     background-color: var(--error-bg) !important;
+}
+
+.shake {
+    animation: fieldShake 400ms ease-in-out;
 }
 
 .error-text {
@@ -147,14 +339,19 @@ button:focus-visible {
     min-height: 1.1em;
 }
 
+.error-text:not(:empty) {
+    animation: errorFadeIn 200ms ease-out both;
+}
+
 .alert-error {
     background: var(--error-bg);
     color: var(--error);
-    border: 1px solid #fecaca;
+    border: 1px solid rgba(248, 113, 113, 0.4);
     border-radius: 8px;
     padding: 0.9rem 1.1rem;
     margin-bottom: 1.25rem;
     font-weight: 500;
+    animation: errorFadeIn 200ms ease-out both;
 }
 
 .field-meta {
@@ -171,27 +368,42 @@ button:focus-visible {
     white-space: nowrap;
 }
 
+#idea-count {
+    display: inline-block;
+}
+
+#idea-count.limit-bump {
+    color: var(--coral);
+    font-weight: 700;
+    animation: counterBump 250ms ease-out;
+}
+
 /* Member Fieldsets */
 .member-block {
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--border);
     border-radius: 8px;
     padding: 1.1rem 1.25rem;
     margin-bottom: 1.1rem;
-    background: #fcfcfd;
+    background: var(--surface-elevated);
+    animation: fadeSlideUp 400ms ease-out both;
 }
+
+.member-block:nth-of-type(1) { animation-delay: 80ms; }
+.member-block:nth-of-type(2) { animation-delay: 160ms; }
+.member-block:nth-of-type(3) { animation-delay: 240ms; }
 
 .member-block:last-child {
     margin-bottom: 0;
 }
 
 .member-block legend {
-    color: var(--indigo);
+    color: var(--indigo-accent);
     font-weight: 700;
     font-size: 0.98rem;
     padding: 0 0.4rem;
 }
 
-/* Checkboxes */
+/* Checkboxes & Skill Chip Pulse */
 .checkbox-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
@@ -205,13 +417,25 @@ button:focus-visible {
     gap: 0.5rem;
     font-weight: 500;
     font-size: 0.94rem;
+    color: var(--text);
     cursor: pointer;
+    padding: 0.35rem 0.5rem;
+    border-radius: 6px;
+    transition: background-color 150ms ease;
+}
+
+.checkbox-item:hover {
+    background-color: rgba(129, 140, 248, 0.1);
+}
+
+.checkbox-item.is-checked {
+    animation: chipPulse 250ms ease-out;
 }
 
 .checkbox-item input[type="checkbox"] {
     width: 17px;
     height: 17px;
-    accent-color: var(--indigo);
+    accent-color: var(--indigo-accent);
     cursor: pointer;
     flex-shrink: 0;
 }
@@ -219,10 +443,10 @@ button:focus-visible {
 .confirmation-group {
     margin-top: 1.25rem;
     padding-top: 1rem;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid var(--border);
 }
 
-/* Buttons */
+/* Buttons: Shine sweep on primary hover + scale(0.97) on active + loading spinner */
 .actions-bar {
     display: flex;
     justify-content: flex-end;
@@ -231,6 +455,12 @@ button:focus-visible {
 }
 
 .btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
     padding: 0.72rem 1.45rem;
     font-size: 0.96rem;
     font-weight: 600;
@@ -238,47 +468,93 @@ button:focus-visible {
     border-radius: 7px;
     border: 1.5px solid transparent;
     cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    transition: background-color 200ms ease, border-color 200ms ease, transform 150ms ease, opacity 200ms ease;
+}
+
+.btn:active:not(:disabled) {
+    transform: scale(0.97);
 }
 
 .btn-primary {
     background-color: var(--indigo);
     color: #ffffff;
+    border-color: rgba(129, 140, 248, 0.35);
+}
+
+.btn-primary::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.28) 50%,
+        transparent 100%
+    );
+    transform: skewX(-20deg);
+    pointer-events: none;
+}
+
+.btn-primary:hover:not(:disabled)::before {
+    left: 140%;
+    transition: left 500ms ease;
 }
 
 .btn-primary:hover:not(:disabled) {
-    background-color: var(--indigo-dark);
+    background-color: #3a3d8f;
 }
 
 .btn-primary:disabled {
-    opacity: 0.65;
+    opacity: 0.75;
     cursor: not-allowed;
 }
 
+.btn-primary.loading::after {
+    content: "";
+    width: 15px;
+    height: 15px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 600ms linear infinite;
+}
+
 .btn-secondary {
-    background-color: #ffffff;
-    color: var(--indigo);
-    border-color: var(--indigo);
+    background-color: var(--surface-elevated);
+    color: var(--text);
+    border-color: var(--border);
 }
 
 .btn-secondary:hover {
-    background-color: #eef2ff;
+    background-color: #232b4a;
+    border-color: var(--indigo-accent);
 }
 
-/* Receipt Card */
+/* Receipt Card & Reveal Animations */
 .receipt-card {
     background: var(--surface);
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--border);
     border-top: 6px solid var(--coral);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     padding: 2rem;
 }
 
+.receipt-card.is-revealed {
+    animation: receiptReveal 500ms ease-out both;
+}
+
+.receipt-card:focus {
+    outline: none;
+}
+
 .receipt-header {
     padding-bottom: 1.25rem;
     margin-bottom: 1.5rem;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--border);
 }
 
 .status-badge {
@@ -294,8 +570,12 @@ button:focus-visible {
     margin-bottom: 0.65rem;
 }
 
+.receipt-card.is-revealed .status-badge {
+    animation: statusPulse 450ms ease-out 400ms 1;
+}
+
 .receipt-header h2 {
-    color: var(--indigo);
+    color: var(--indigo-accent);
     font-size: 1.5rem;
     margin-bottom: 0.3rem;
 }
@@ -314,12 +594,21 @@ button:focus-visible {
     margin-bottom: 1.5rem;
 }
 
+.receipt-card.is-revealed .receipt-section {
+    animation: fadeSlideUp 350ms ease-out both;
+}
+
+.receipt-card.is-revealed .receipt-section:nth-child(1) { animation-delay: 100ms; }
+.receipt-card.is-revealed .receipt-section:nth-child(2) { animation-delay: 200ms; }
+.receipt-card.is-revealed .receipt-section:nth-child(3) { animation-delay: 300ms; }
+.receipt-card.is-revealed .receipt-section:nth-child(4) { animation-delay: 400ms; }
+
 .receipt-section h3 {
-    color: var(--indigo);
+    color: var(--indigo-accent);
     font-size: 1.05rem;
     margin-bottom: 0.65rem;
     padding-bottom: 0.3rem;
-    border-bottom: 1px solid #eef2ff;
+    border-bottom: 1px solid var(--border);
 }
 
 .receipt-table {
@@ -340,7 +629,12 @@ button:focus-visible {
 .receipt-table td {
     padding: 0.45rem 0;
     font-size: 0.95rem;
+    color: var(--text);
     word-break: break-word;
+}
+
+.receipt-table a {
+    color: var(--indigo-accent);
 }
 
 .skill-tags {
@@ -351,8 +645,9 @@ button:focus-visible {
 
 .skill-tag {
     display: inline-block;
-    background: #eef2ff;
-    color: var(--indigo);
+    background: rgba(129, 140, 248, 0.16);
+    color: #c7d2fe;
+    border: 1px solid rgba(129, 140, 248, 0.3);
     font-size: 0.82rem;
     font-weight: 600;
     padding: 0.2rem 0.6rem;
@@ -361,6 +656,10 @@ button:focus-visible {
 
 /* Responsive: single column under 600px */
 @media (max-width: 600px) {
+    .page-header {
+        padding: 1.35rem 1.25rem;
+    }
+
     .card,
     .receipt-card {
         padding: 1.25rem 1rem;
@@ -379,10 +678,18 @@ button:focus-visible {
     }
 }
 
-/* Print styles: hide form and buttons, show only receipt */
+/* Print styles: hide the form and buttons, show only the receipt, disable animations */
 @media print {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
     body {
         background: #ffffff;
+        color: #1e293b;
         padding: 0;
     }
 
@@ -392,9 +699,32 @@ button:focus-visible {
     }
 
     .receipt-card {
+        background: #ffffff;
+        color: #1e293b;
         box-shadow: none;
         border: 1px solid #cbd5e1;
         border-top: 6px solid var(--coral);
+    }
+
+    .receipt-header h2,
+    .receipt-section h3 {
+        color: var(--indigo);
+    }
+
+    .receipt-meta,
+    .receipt-table th {
+        color: #475569;
+    }
+
+    .receipt-meta strong,
+    .receipt-table td {
+        color: #0f172a;
+    }
+
+    .skill-tag {
+        background: #eef2ff;
+        color: var(--indigo);
+        border-color: #c7d2fe;
     }
 }
 
@@ -403,8 +733,19 @@ button:focus-visible {
     *,
     *::before,
     *::after {
-        transition: none !important;
         animation: none !important;
+        transition: none !important;
         scroll-behavior: auto !important;
+    }
+
+    .page-header,
+    .card,
+    .member-block,
+    .receipt-card,
+    .receipt-section,
+    .error-text,
+    .alert-error {
+        opacity: 1 !important;
+        transform: none !important;
     }
 }
