@@ -3,216 +3,239 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Online Application &amp; Registration Form</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
-            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
-            crossorigin="anonymous"></script>
+    <title>Hackathon Team Registration</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <main class="container">
         <header class="page-header no-print">
-            <h1>Online Application &amp; Registration</h1>
-            <p>Complete the form below to submit your application and view your formatted registration receipt.</p>
+            <h1>Hackathon Team Registration</h1>
+            <p>Register your team for the hackathon. Fields marked <span class="required">*</span> are required.</p>
         </header>
 
-        <!-- Application Form Card -->
-        <section id="form-section" class="card">
-            <div id="form-alert" class="alert-banner error" role="alert"></div>
+        <!-- Registration Form -->
+        <section id="form-section" aria-label="Registration Form">
+            <div id="general-error" class="alert-error" role="alert" hidden></div>
 
-            <form id="registration-form" action="api/submit.php" method="POST" novalidate>
-                <!-- Section 1: Personal Information -->
-                <div class="form-section">
-                    <h2 class="section-title">
-                        <span class="section-badge">1</span>
-                        Personal Information
-                    </h2>
+            <form id="hackathon-form" action="submit.php" method="POST" novalidate>
+                <!-- Card 1: Team Details -->
+                <div class="card">
+                    <h2 class="card-title">Team Details</h2>
                     <div class="form-grid">
                         <div class="form-group">
-                            <label for="full_name">Full Name <span class="required">*</span></label>
-                            <input type="text" id="full_name" name="full_name" placeholder="e.g., Jane Doe" required>
-                            <span class="error-msg" data-for="full_name"></span>
+                            <label for="team_name">Team Name <span class="required">*</span></label>
+                            <input type="text" id="team_name" name="team_name" maxlength="40" placeholder="e.g., Code Crafters" required>
+                            <span class="error-text" data-error-for="team_name" role="alert"></span>
                         </div>
 
                         <div class="form-group">
-                            <label for="email">Email Address <span class="required">*</span></label>
-                            <input type="email" id="email" name="email" placeholder="e.g., jane.doe@example.com" required>
-                            <span class="error-msg" data-for="email"></span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="phone">Phone Number <span class="required">*</span></label>
-                            <input type="tel" id="phone" name="phone" placeholder="e.g., +1 555 123 4567" required>
-                            <span class="error-msg" data-for="phone"></span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="dob">Date of Birth <span class="required">*</span></label>
-                            <input type="date" id="dob" name="dob" required>
-                            <span class="error-msg" data-for="dob"></span>
-                        </div>
-
-                        <div class="form-group full-width">
-                            <label>Gender <span class="required">*</span></label>
-                            <div class="inline-options">
-                                <label class="option-label">
-                                    <input type="radio" name="gender" value="Female"> Female
-                                </label>
-                                <label class="option-label">
-                                    <input type="radio" name="gender" value="Male"> Male
-                                </label>
-                                <label class="option-label">
-                                    <input type="radio" name="gender" value="Non-binary"> Non-binary
-                                </label>
-                                <label class="option-label">
-                                    <input type="radio" name="gender" value="Prefer not to say"> Prefer not to say
-                                </label>
-                            </div>
-                            <span class="error-msg" data-for="gender"></span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Section 2: Program & Background -->
-                <div class="form-section">
-                    <h2 class="section-title">
-                        <span class="section-badge">2</span>
-                        Program &amp; Academic Details
-                    </h2>
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="program">Program / Course <span class="required">*</span></label>
-                            <select id="program" name="program" required>
-                                <option value="">-- Select a Program --</option>
-                                <option value="Full-Stack Web Development">Full-Stack Web Development</option>
-                                <option value="Data Science & Analytics">Data Science &amp; Analytics</option>
-                                <option value="Cloud & DevOps Engineering">Cloud &amp; DevOps Engineering</option>
-                                <option value="UI/UX Product Design">UI/UX Product Design</option>
-                                <option value="Cybersecurity Fundamentals">Cybersecurity Fundamentals</option>
+                            <label for="track">Track <span class="required">*</span></label>
+                            <select id="track" name="track" required>
+                                <option value="">-- Select a Track --</option>
+                                <option value="Artificial Intelligence">Artificial Intelligence</option>
+                                <option value="Web Development">Web Development</option>
+                                <option value="Mobile Apps">Mobile Apps</option>
+                                <option value="Game Design">Game Design</option>
+                                <option value="Open Innovation">Open Innovation</option>
                             </select>
-                            <span class="error-msg" data-for="program"></span>
+                            <span class="error-text" data-error-for="track" role="alert"></span>
                         </div>
 
                         <div class="form-group">
-                            <label for="qualification">Highest Qualification <span class="required">*</span></label>
-                            <select id="qualification" name="qualification" required>
-                                <option value="">-- Select Qualification --</option>
-                                <option value="High School / Diploma">High School / Diploma</option>
-                                <option value="Associate Degree">Associate Degree</option>
-                                <option value="Bachelor's Degree">Bachelor's Degree</option>
-                                <option value="Master's Degree">Master's Degree</option>
-                                <option value="Doctorate / PhD">Doctorate / PhD</option>
+                            <label for="team_size">Team Size <span class="required">*</span></label>
+                            <select id="team_size" name="team_size" required>
+                                <option value="2" selected>2 Members</option>
+                                <option value="3">3 Members</option>
+                                <option value="4">4 Members</option>
                             </select>
-                            <span class="error-msg" data-for="qualification"></span>
+                            <span class="error-text" data-error-for="team_size" role="alert"></span>
                         </div>
 
-                        <div class="form-group">
-                            <label for="study_mode">Preferred Study Mode <span class="required">*</span></label>
-                            <div class="inline-options">
-                                <label class="option-label">
-                                    <input type="radio" name="study_mode" value="Full-Time"> Full-Time
-                                </label>
-                                <label class="option-label">
-                                    <input type="radio" name="study_mode" value="Part-Time"> Part-Time
-                                </label>
-                                <label class="option-label">
-                                    <input type="radio" name="study_mode" value="Online"> Online
-                                </label>
-                            </div>
-                            <span class="error-msg" data-for="study_mode"></span>
-                        </div>
-
-                        <div class="form-group">
-                            <label>Areas of Interest</label>
-                            <div class="inline-options">
-                                <label class="option-label">
-                                    <input type="checkbox" name="interests[]" value="HTML/CSS"> HTML/CSS
-                                </label>
-                                <label class="option-label">
-                                    <input type="checkbox" name="interests[]" value="JavaScript"> JavaScript
-                                </label>
-                                <label class="option-label">
-                                    <input type="checkbox" name="interests[]" value="PHP"> PHP
-                                </label>
-                                <label class="option-label">
-                                    <input type="checkbox" name="interests[]" value="Databases"> Databases
-                                </label>
+                        <div class="form-group full-width">
+                            <label for="project_idea">Project Idea (Optional)</label>
+                            <textarea id="project_idea" name="project_idea" maxlength="300" rows="3"
+                                      placeholder="Briefly describe what your team plans to build..."></textarea>
+                            <div class="field-meta">
+                                <span class="error-text" data-error-for="project_idea" role="alert"></span>
+                                <span class="char-counter"><span id="idea-count">0</span> / 300</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Section 3: Contact Address & Statement -->
-                <div class="form-section">
-                    <h2 class="section-title">
-                        <span class="section-badge">3</span>
-                        Address &amp; Statement
-                    </h2>
+                <!-- Card 2: Team Lead -->
+                <div class="card">
+                    <h2 class="card-title">Team Lead</h2>
                     <div class="form-grid">
-                        <div class="form-group full-width">
-                            <label for="address">Street Address <span class="required">*</span></label>
-                            <input type="text" id="address" name="address" placeholder="123 Main Street, Apt 4B" required>
-                            <span class="error-msg" data-for="address"></span>
+                        <div class="form-group">
+                            <label for="lead_name">Full Name <span class="required">*</span></label>
+                            <input type="text" id="lead_name" name="lead_name" maxlength="60" placeholder="e.g., Aarav Sharma" required>
+                            <span class="error-text" data-error-for="lead_name" role="alert"></span>
                         </div>
 
                         <div class="form-group">
-                            <label for="city">City <span class="required">*</span></label>
-                            <input type="text" id="city" name="city" placeholder="e.g., Austin" required>
-                            <span class="error-msg" data-for="city"></span>
+                            <label for="college">College or Organisation <span class="required">*</span></label>
+                            <input type="text" id="college" name="college" maxlength="120" placeholder="e.g., National Institute of Technology" required>
+                            <span class="error-text" data-error-for="college" role="alert"></span>
                         </div>
 
                         <div class="form-group">
-                            <label for="postal_code">Postal / ZIP Code <span class="required">*</span></label>
-                            <input type="text" id="postal_code" name="postal_code" placeholder="e.g., 78701" required>
-                            <span class="error-msg" data-for="postal_code"></span>
+                            <label for="lead_email">Email <span class="required">*</span></label>
+                            <input type="email" id="lead_email" name="lead_email" placeholder="e.g., aarav@example.com" required>
+                            <span class="error-text" data-error-for="lead_email" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mobile">Mobile Number <span class="required">*</span></label>
+                            <input type="tel" id="mobile" name="mobile" maxlength="10" placeholder="10-digit number (starts with 6-9)" required>
+                            <span class="error-text" data-error-for="mobile" role="alert"></span>
                         </div>
 
                         <div class="form-group full-width">
-                            <label for="statement">Statement of Purpose / Notes</label>
-                            <textarea id="statement" name="statement" maxlength="500"
-                                      placeholder="Briefly describe your goals or any additional information..."></textarea>
-                            <div class="char-count"><span id="statement-count">0</span> / 500 characters</div>
-                        </div>
-
-                        <div class="form-group full-width">
-                            <label class="option-label">
-                                <input type="checkbox" id="terms" name="terms" value="1">
-                                I confirm that the information provided is accurate and complete. <span class="required">*</span>
-                            </label>
-                            <span class="error-msg" data-for="terms"></span>
+                            <label for="portfolio_url">GitHub or Portfolio Link (Optional)</label>
+                            <input type="url" id="portfolio_url" name="portfolio_url" placeholder="https://github.com/username">
+                            <span class="error-text" data-error-for="portfolio_url" role="alert"></span>
                         </div>
                     </div>
                 </div>
 
-                <div class="form-actions">
-                    <button type="reset" id="reset-btn" class="btn btn-secondary">Clear Form</button>
-                    <button type="submit" id="submit-btn" class="btn btn-primary">Submit Application</button>
+                <!-- Card 3: Team Members -->
+                <div class="card">
+                    <h2 class="card-title">Team Members</h2>
+
+                    <!-- Member 2 (Always visible for team size 2, 3, or 4) -->
+                    <fieldset class="member-block" data-member="2">
+                        <legend>Member 2</legend>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="member2_name">Name <span class="required">*</span></label>
+                                <input type="text" id="member2_name" name="member2_name" maxlength="60" placeholder="Full name" required>
+                                <span class="error-text" data-error-for="member2_name" role="alert"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="member2_email">Email <span class="required">*</span></label>
+                                <input type="email" id="member2_email" name="member2_email" placeholder="member2@example.com" required>
+                                <span class="error-text" data-error-for="member2_email" role="alert"></span>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="member2_skills">Skills (Optional)</label>
+                                <input type="text" id="member2_skills" name="member2_skills" maxlength="120" placeholder="e.g., React, Figma">
+                                <span class="error-text" data-error-for="member2_skills" role="alert"></span>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Member 3 (Visible when team size is 3 or 4) -->
+                    <fieldset class="member-block" data-member="3" hidden>
+                        <legend>Member 3</legend>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="member3_name">Name <span class="required">*</span></label>
+                                <input type="text" id="member3_name" name="member3_name" maxlength="60" placeholder="Full name">
+                                <span class="error-text" data-error-for="member3_name" role="alert"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="member3_email">Email <span class="required">*</span></label>
+                                <input type="email" id="member3_email" name="member3_email" placeholder="member3@example.com">
+                                <span class="error-text" data-error-for="member3_email" role="alert"></span>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="member3_skills">Skills (Optional)</label>
+                                <input type="text" id="member3_skills" name="member3_skills" maxlength="120" placeholder="e.g., Python, PostgreSQL">
+                                <span class="error-text" data-error-for="member3_skills" role="alert"></span>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Member 4 (Visible when team size is 4) -->
+                    <fieldset class="member-block" data-member="4" hidden>
+                        <legend>Member 4</legend>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="member4_name">Name <span class="required">*</span></label>
+                                <input type="text" id="member4_name" name="member4_name" maxlength="60" placeholder="Full name">
+                                <span class="error-text" data-error-for="member4_name" role="alert"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="member4_email">Email <span class="required">*</span></label>
+                                <input type="email" id="member4_email" name="member4_email" placeholder="member4@example.com">
+                                <span class="error-text" data-error-for="member4_email" role="alert"></span>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="member4_skills">Skills (Optional)</label>
+                                <input type="text" id="member4_skills" name="member4_skills" maxlength="120" placeholder="e.g., Docker, DevOps">
+                                <span class="error-text" data-error-for="member4_skills" role="alert"></span>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <!-- Card 4: Skills & Confirmation -->
+                <div class="card">
+                    <h2 class="card-title">Team Skills &amp; Confirmation</h2>
+                    <div class="form-group">
+                        <span class="group-label">Team Skills <span class="required">*</span></span>
+                        <div class="checkbox-grid" id="skills-group">
+                            <label class="checkbox-item"><input type="checkbox" name="skills[]" value="Frontend"> Frontend</label>
+                            <label class="checkbox-item"><input type="checkbox" name="skills[]" value="Backend"> Backend</label>
+                            <label class="checkbox-item"><input type="checkbox" name="skills[]" value="Database"> Database</label>
+                            <label class="checkbox-item"><input type="checkbox" name="skills[]" value="UI/UX"> UI/UX</label>
+                            <label class="checkbox-item"><input type="checkbox" name="skills[]" value="Machine Learning"> Machine Learning</label>
+                            <label class="checkbox-item"><input type="checkbox" name="skills[]" value="Data Analysis"> Data Analysis</label>
+                            <label class="checkbox-item"><input type="checkbox" name="skills[]" value="Mobile"> Mobile</label>
+                            <label class="checkbox-item"><input type="checkbox" name="skills[]" value="DevOps"> DevOps</label>
+                        </div>
+                        <span class="error-text" data-error-for="skills" role="alert"></span>
+                    </div>
+
+                    <div class="form-group confirmation-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="rules_agreed" name="rules_agreed" value="1">
+                            <span>All members have agreed to take part and follow the event rules. <span class="required">*</span></span>
+                        </label>
+                        <span class="error-text" data-error-for="rules_agreed" role="alert"></span>
+                    </div>
+                </div>
+
+                <div class="actions-bar no-print">
+                    <button type="button" id="clear-btn" class="btn btn-secondary">Clear form</button>
+                    <button type="submit" id="submit-btn" class="btn btn-primary">Register team</button>
                 </div>
             </form>
         </section>
 
-        <!-- Formatted Registration Output Card (Shown on Success) -->
-        <section id="result-section" class="card" aria-live="polite">
-            <div class="success-banner">
-                <div class="success-banner-text">
-                    <h2>Application Submitted Successfully</h2>
-                    <p>Your registration details have been recorded and formatted below.</p>
-                </div>
-                <div class="ref-badge">
-                    <span>Reference ID</span>
-                    <strong id="res-ref-id">--</strong>
+        <!-- Confirmation / Receipt Section -->
+        <section id="result-section" class="receipt-card" aria-live="polite" hidden>
+            <div class="receipt-header">
+                <div>
+                    <span class="status-badge" id="receipt-status">Registered</span>
+                    <h2>Team Registration Confirmed</h2>
+                    <p class="receipt-meta">
+                        Reference: <strong id="receipt-ref">--</strong> &bull;
+                        Registered on <span id="receipt-time">--</span>
+                    </p>
                 </div>
             </div>
 
-            <div id="result-content"></div>
+            <div id="receipt-body"></div>
 
-            <div class="form-actions no-print">
-                <button type="button" id="new-app-btn" class="btn btn-secondary">Submit Another Application</button>
-                <button type="button" id="print-btn" class="btn btn-success">Print / Save as PDF</button>
+            <div class="actions-bar no-print">
+                <button type="button" id="edit-btn" class="btn btn-secondary">Edit registration</button>
+                <button type="button" id="print-btn" class="btn btn-secondary">Print</button>
+                <button type="button" id="new-btn" class="btn btn-primary">New registration</button>
             </div>
         </section>
     </main>
 
-    <script src="script.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+            crossorigin="anonymous"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>

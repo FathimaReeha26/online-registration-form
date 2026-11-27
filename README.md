@@ -1,26 +1,50 @@
-# Online Application & Registration Form
+# Hackathon Team Registration
 
-A web application built with **HTML5, CSS3, JavaScript, jQuery, and PHP** for an online application / registration form that validates input, submits via AJAX to PHP, and displays a formatted, printable registration receipt in the browser upon success.
+A web application built with **HTML, CSS, JavaScript, jQuery, and PHP** for registering hackathon teams, validating team details and member emails, persisting submissions to `data/registrations.jsonl`, and displaying a formatted, printable registration confirmation.
 
-## Project Files
+## Project Structure
 
-- `index.html` — Semantic HTML5 registration form with jQuery integration and result display container.
-- `style.css` — Responsive styling, validation states, confirmation receipt layout, and `@media print` rules.
-- `script.js` — Client-side validation, live character counter, jQuery AJAX submission, and formatted summary rendering.
-- `submit.php` — Server-side PHP validation, sanitization, reference ID generation, and JSON / HTML response handling.
+```
+hackathon-registration/
+  index.html
+  css/style.css
+  js/app.js
+  submit.php
+  data/.htaccess
+  Dockerfile
+  README.md
+```
 
-## How to Run
+## Run Locally
 
-Because this application uses a PHP backend (`submit.php`), serve the folder using a PHP-capable web server:
+### 1. Using PHP Built-in Server
+From inside the `hackathon-registration` directory, run:
 
-### Option 1: PHP Built-in Server
 ```bash
-cd "c:\Users\reeha\OneDrive\Documents\registration project"
 php -S localhost:8000
 ```
-Then open `http://localhost:8000` in your browser.
 
-### Option 2: XAMPP / WAMP / Laragon
-1. Copy the project folder into your web root (e.g., `C:\xampp\htdocs\registration-project`).
-2. Start Apache in your control panel.
-3. Open `http://localhost/registration-project/` in your browser.
+Then open [http://localhost:8000](http://localhost:8000) in your browser.
+
+### 2. Using Docker
+Build and run the container from inside the `hackathon-registration` directory:
+
+```bash
+docker build -t hackathon-registration .
+docker run -p 8080:80 hackathon-registration
+```
+
+Then open [http://localhost:8080](http://localhost:8080) in your browser.
+
+## Deploy to Render or Railway from GitHub
+
+1. Push the `hackathon-registration` project to a GitHub repository.
+2. **On Render**:
+   - Create a new **Web Service** and connect your GitHub repository.
+   - Set **Environment** to **Docker** (Render will detect the `Dockerfile` automatically).
+   - Deploy the service.
+3. **On Railway**:
+   - Create a new project → **Deploy from GitHub repo** and select your repository.
+   - Railway will detect the `Dockerfile`, build the `php:8.2-apache` image, and expose port `80`.
+
+> **Important Note on Persistence:** Registrations are appended to `data/registrations.jsonl`. On platforms with ephemeral filesystems (such as Render free tier or Railway without an attached volume), saved registrations are lost whenever the container restarts or redeploys. Attach a persistent disk/volume mounted to `/var/www/html/data` if you need durable file storage.
