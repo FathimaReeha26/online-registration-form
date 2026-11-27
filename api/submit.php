@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         ]);
         exit;
     }
-    header('Location: index.html');
+    header('Location: /index.html');
     exit;
 }
 
@@ -138,13 +138,13 @@ if (!empty($errors)) {
     http_response_code(422);
     header('Content-Type: text/html; charset=utf-8');
     echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Submission Error</title>';
-    echo '<link rel="stylesheet" href="style.css"></head><body><main class="container"><section class="card">';
+    echo '<link rel="stylesheet" href="/style.css"></head><body><main class="container"><section class="card">';
     echo '<div class="alert-banner error" style="display:block;"><strong>Submission Error:</strong> Please correct the following issues:</div>';
     echo '<ul style="margin-left:1.5rem; margin-bottom:1.5rem;">';
     foreach ($errors as $msg) {
         echo '<li>' . e($msg) . '</li>';
     }
-    echo '</ul><a href="index.html" class="btn btn-primary" style="text-decoration:none;">Back to Form</a>';
+    echo '</ul><a href="/index.html" class="btn btn-primary" style="text-decoration:none;">Back to Form</a>';
     echo '</section></main></body></html>';
     exit;
 }
@@ -189,7 +189,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Application Confirmation - <?php echo e($referenceId); ?></title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <main class="container">
@@ -256,7 +256,7 @@ header('Content-Type: text/html; charset=utf-8');
             </div>
 
             <div class="form-actions no-print">
-                <a href="index.html" class="btn btn-secondary" style="text-decoration:none;">Submit Another Application</a>
+                <a href="/index.html" class="btn btn-secondary" style="text-decoration:none;">Submit Another Application</a>
                 <button type="button" onclick="window.print()" class="btn btn-success">Print / Save as PDF</button>
             </div>
         </section>
