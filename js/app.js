@@ -15,6 +15,74 @@ $(function () {
     let lastIdeaLength = 0;
 
     /**
+     * Build a small white rocket SVG with a coral (#ff6b5b) flickering flame.
+     */
+    function createRocketSvg() {
+        return '<svg class="rocket-svg" viewBox="0 0 32 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+            '<path d="M16 2C11.5 8 9.5 14.5 9.5 22.5H22.5C22.5 14.5 20.5 8 16 2Z" fill="#ffffff"/>' +
+            '<path d="M9.5 18L5 25H9.5V18Z" fill="#e2e8f0"/>' +
+            '<path d="M22.5 18L27 25H22.5V18Z" fill="#e2e8f0"/>' +
+            '<circle cx="16" cy="14" r="2.6" fill="#2b2d6e"/>' +
+            '<rect x="13" y="22.5" width="6" height="2.5" rx="1" fill="#cbd5e1"/>' +
+            '<path class="rocket-flame" d="M13 25.5C13 25.5 11.5 31 16 37C20.5 31 19 25.5 19 25.5H13Z" fill="#ff6b5b"/>' +
+            '</svg>';
+    }
+
+    /**
+     * Add the interactive bobbing rocket to the top-right corner of the header.
+     */
+    function initHeaderRocket() {
+        const $header = $('.page-header, .page-head').first();
+        if (!$header.length || prefersReducedMotion) {
+            return;
+        }
+        const $rocketBtn = $('<button type="button" class="header-rocket no-print" aria-label="Launch header rocket"></button>');
+        $rocketBtn.html(createRocketSvg());
+        $rocketBtn.on('click', function () {
+            $rocketBtn.toggleClass('is-launched');
+        });
+        $header.append($rocketBtn);
+    }
+
+    /**
+     * Launch a small rocket upward from the submit button and remove after 700ms.
+     */
+    function launchSubmitRocket() {
+        if (prefersReducedMotion) {
+            return;
+        }
+        const rect = $submitBtn[0].getBoundingClientRect();
+        const $rocket = $('<div class="submit-rocket no-print" aria-hidden="true"></div>')
+            .html(createRocketSvg())
+            .css({
+                left: (rect.left + rect.width / 2) + 'px',
+                top: (rect.top - 10) + 'px'
+            });
+        $('body').append($rocket);
+        setTimeout(function () {
+            $rocket.remove();
+        }, 700);
+    }
+
+    /**
+     * Fly a small rocket once from left to right across the receipt's top coral border over 1.2s.
+     */
+    function launchReceiptRocket() {
+        if (prefersReducedMotion) {
+            return;
+        }
+        $resultSection.find('.receipt-rocket').remove();
+        const flyDistance = Math.max(200, ($resultSection.outerWidth() || 760) - 26);
+        const $rocket = $('<div class="receipt-rocket no-print" aria-hidden="true"></div>')
+            .html(createRocketSvg())
+            .css('--receipt-fly-distance', flyDistance + 'px');
+        $resultSection.append($rocket);
+        setTimeout(function () {
+            $rocket.remove();
+        }, 1200);
+    }
+
+    /**
      * Escape HTML entities before inserting user-supplied text into DOM.
      */
     function escapeHtml(value) {
@@ -320,6 +388,7 @@ $(function () {
                 .fadeIn(inDuration, function () {
                     $resultSection.focus({ preventScroll: true });
                     smoothScrollTo($resultSection);
+                    launchReceiptRocket();
                 });
         });
     }
@@ -408,7 +477,8 @@ $(function () {
             return;
         }
 
-        $submitBtn.prop('disabled', true).addClass('loading').text('Submitting...');
+        $submitBtn.prop('disabled', true).addClass('loading').text('Launching...');
+        launchSubmitRocket();
 
         $.ajax({
             url: $form.attr('action'),
@@ -468,6 +538,7 @@ $(function () {
         showFormView();
     });
 
-    // Initialize member block visibility on page load
+    // Initialize member block visibility and header rocket on page load
     updateMemberBlocks(false);
+    initHeaderRocket();
 });

@@ -169,6 +169,69 @@ body {
     }
 }
 
+/* Rocket Keyframes */
+@keyframes rocketBob {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes flameFlicker {
+    0%,
+    100% {
+        transform: scaleY(0.8);
+    }
+    50% {
+        transform: scaleY(1.15);
+    }
+}
+
+@keyframes headerRocketLaunch {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-110px) rotate(12deg);
+    }
+}
+
+@keyframes submitRocketLaunch {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+    70% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -95px) scale(0.9);
+    }
+}
+
+@keyframes receiptRocketFly {
+    0% {
+        opacity: 0;
+        transform: translateX(0) rotate(90deg);
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(var(--receipt-fly-distance, 760px)) rotate(90deg);
+    }
+}
+
 /* Header with looping gradient shift & decorative floating circle */
 .page-header {
     position: relative;
@@ -535,12 +598,66 @@ button:focus-visible {
 
 /* Receipt Card & Reveal Animations */
 .receipt-card {
+    position: relative;
     background: var(--surface);
     border: 1px solid var(--border);
     border-top: 6px solid var(--coral);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     padding: 2rem;
+}
+
+/* ==========================================================================
+   Rocket Elements
+   ========================================================================== */
+.rocket-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.rocket-flame {
+    transform-box: fill-box;
+    transform-origin: center top;
+    animation: flameFlicker 400ms ease-in-out infinite;
+}
+
+.header-rocket {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    z-index: 2;
+    width: 34px;
+    height: 42px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    animation: rocketBob 3s ease-in-out infinite;
+}
+
+.header-rocket.is-launched {
+    animation: headerRocketLaunch 600ms ease-in forwards;
+}
+
+.submit-rocket {
+    position: fixed;
+    z-index: 1000;
+    width: 28px;
+    height: 36px;
+    pointer-events: none;
+    animation: submitRocketLaunch 700ms ease-out forwards;
+}
+
+.receipt-rocket {
+    position: absolute;
+    top: -19px;
+    left: 0;
+    z-index: 5;
+    width: 26px;
+    height: 34px;
+    pointer-events: none;
+    animation: receiptRocketFly 1.2s ease-in-out forwards;
 }
 
 .receipt-card.is-revealed {
@@ -694,7 +811,10 @@ button:focus-visible {
     }
 
     .no-print,
-    #form-section {
+    #form-section,
+    .header-rocket,
+    .submit-rocket,
+    .receipt-rocket {
         display: none !important;
     }
 
@@ -747,5 +867,11 @@ button:focus-visible {
     .alert-error {
         opacity: 1 !important;
         transform: none !important;
+    }
+
+    .header-rocket,
+    .submit-rocket,
+    .receipt-rocket {
+        display: none !important;
     }
 }
