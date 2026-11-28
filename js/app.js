@@ -29,32 +29,42 @@ $(function () {
     }
 
     /**
-     * Trigger a full-screen explosion effect at (x, y) with flash, shockwave,
-     * radial particles, and screen shake.
+     * Trigger a full-screen explosion effect from the center of the viewport
+     * with flash, 3 concentric shockwaves, 80 radial particles, and heavy screen shake.
      */
-    function triggerScreenExplosion(x, y) {
+    function triggerScreenExplosion() {
         if (prefersReducedMotion) {
             return;
         }
-        const colors = ['#ff6b5b', '#818cf8', '#fbbf24', '#ffffff', '#f87171'];
-        const $flash = $('<div class="screen-flash no-print" aria-hidden="true"></div>').css({
-            '--boom-x': x + 'px',
-            '--boom-y': y + 'px'
-        });
-        const $shockwave = $('<div class="screen-shockwave no-print" aria-hidden="true"></div>').css({
-            left: x + 'px',
-            top: y + 'px'
-        });
+        const x = Math.round(window.innerWidth / 2);
+        const y = Math.round(window.innerHeight / 2);
+        const maxDist = Math.max(window.innerWidth, window.innerHeight) * 0.85;
+        const colors = ['#ff6b5b', '#818cf8', '#fbbf24', '#ffffff', '#f87171', '#f97316'];
 
-        $('body').append($flash, $shockwave).addClass('screen-explode-shake');
+        const $flash = $('<div class="screen-flash no-print" aria-hidden="true"></div>');
+        $('body').append($flash).addClass('screen-explode-shake');
+
+        const shockwaves = [];
+        [0, 110, 220].forEach(function (delay, idx) {
+            setTimeout(function () {
+                const $sw = $('<div class="screen-shockwave no-print" aria-hidden="true"></div>').css({
+                    left: x + 'px',
+                    top: y + 'px',
+                    borderColor: idx === 1 ? '#fbbf24' : (idx === 2 ? '#818cf8' : '#ff6b5b')
+                });
+                shockwaves.push($sw);
+                $('body').append($sw);
+            }, delay);
+        });
 
         const particles = [];
-        for (let i = 0; i < 28; i++) {
-            const angle = (Math.PI * 2 * i) / 28 + (Math.random() - 0.5) * 0.25;
-            const dist = 120 + Math.random() * 340;
+        const totalParticles = 80;
+        for (let i = 0; i < totalParticles; i++) {
+            const angle = (Math.PI * 2 * i) / totalParticles + (Math.random() - 0.5) * 0.3;
+            const dist = 120 + Math.random() * maxDist;
             const dx = Math.cos(angle) * dist;
             const dy = Math.sin(angle) * dist;
-            const size = 6 + Math.random() * 10;
+            const size = 8 + Math.random() * 16;
             const color = colors[i % colors.length];
             const $p = $('<div class="explosion-particle no-print" aria-hidden="true"></div>').css({
                 left: x + 'px',
@@ -62,8 +72,9 @@ $(function () {
                 backgroundColor: color,
                 '--dx': dx.toFixed(1) + 'px',
                 '--dy': dy.toFixed(1) + 'px',
-                '--rot': Math.round(Math.random() * 360) + 'deg',
-                '--size': size.toFixed(1) + 'px'
+                '--rot': Math.round(Math.random() * 720 - 360) + 'deg',
+                '--size': size.toFixed(1) + 'px',
+                '--radius': i % 3 === 0 ? '2px' : '50%'
             });
             particles.push($p);
             $('body').append($p);
@@ -71,18 +82,18 @@ $(function () {
 
         setTimeout(function () {
             $('body').removeClass('screen-explode-shake');
-        }, 500);
+        }, 650);
 
         setTimeout(function () {
             $flash.remove();
-            $shockwave.remove();
+            shockwaves.forEach(function ($sw) { $sw.remove(); });
             particles.forEach(function ($p) { $p.remove(); });
-        }, 850);
+        }, 1150);
     }
 
     /**
      * Add the interactive bobbing rocket to the top-right corner of the header.
-     * Clicking launches it up, brings it diving back down, and explodes the screen.
+     * Clicking launches it up, brings it diving back down, and explodes the full screen.
      */
     function initHeaderRocket() {
         const $header = $('.page-header, .page-head').first();
@@ -100,25 +111,24 @@ $(function () {
             isAnimating = true;
             $rocketBtn.removeClass('is-returning').addClass('is-launched');
 
-            // Dive back down after takeoff
+            // Dive back down toward screen center after takeoff
             setTimeout(function () {
+                $header.css('overflow', 'visible');
                 $rocketBtn.removeClass('is-launched').addClass('is-returning');
-            }, 650);
+            }, 600);
 
-            // Impact & screen explosion
+            // Impact & full-screen explosion
             setTimeout(function () {
-                const rect = $rocketBtn[0].getBoundingClientRect();
-                const boomX = rect.left + rect.width / 2;
-                const boomY = rect.top + rect.height / 2;
                 $rocketBtn.css('opacity', '0');
-                triggerScreenExplosion(boomX, boomY);
-            }, 1200);
+                triggerScreenExplosion();
+            }, 1150);
 
             // Reset rocket back to bobbing state
             setTimeout(function () {
+                $header.css('overflow', '');
                 $rocketBtn.removeClass('is-launched is-returning').css('opacity', '');
                 isAnimating = false;
-            }, 2100);
+            }, 2350);
         });
         $header.append($rocketBtn);
     }
