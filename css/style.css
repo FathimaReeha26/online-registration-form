@@ -232,6 +232,64 @@ body {
     }
 }
 
+@keyframes headerRocketReturn {
+    0% {
+        opacity: 0;
+        transform: translateY(-150px) rotate(180deg) scale(0.7);
+    }
+    25% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(12px) rotate(180deg) scale(1.4);
+    }
+}
+
+@keyframes screenFlash {
+    0% {
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.75;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes shockwaveExpand {
+    0% {
+        opacity: 0.9;
+        transform: translate(-50%, -50%) scale(0.1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(3.2);
+    }
+}
+
+@keyframes particleBurst {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2) rotate(var(--rot));
+    }
+}
+
+@keyframes screenShake {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    15% { transform: translate(-10px, 6px) rotate(-0.8deg); }
+    30% { transform: translate(10px, -8px) rotate(0.8deg); }
+    45% { transform: translate(-8px, -5px) rotate(-0.5deg); }
+    60% { transform: translate(8px, 6px) rotate(0.5deg); }
+    75% { transform: translate(-4px, 3px) rotate(-0.2deg); }
+    90% { transform: translate(3px, -2px) rotate(0.2deg); }
+}
+
 /* Header with looping gradient shift & decorative floating circle */
 .page-header {
     position: relative;
@@ -637,7 +695,46 @@ button:focus-visible {
 }
 
 .header-rocket.is-launched {
-    animation: headerRocketLaunch 600ms ease-in forwards;
+    animation: headerRocketLaunch 550ms ease-in forwards;
+}
+
+.header-rocket.is-returning {
+    animation: headerRocketReturn 550ms cubic-bezier(0.4, 0, 0.9, 0.6) forwards;
+}
+
+body.screen-explode-shake {
+    animation: screenShake 500ms ease-out;
+}
+
+.screen-flash {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--boom-x, 85%) var(--boom-y, 15%), #ffffff 0%, #ff6b5b 35%, rgba(43, 45, 110, 0.5) 75%, transparent 100%);
+    animation: screenFlash 450ms ease-out forwards;
+}
+
+.screen-shockwave {
+    position: fixed;
+    z-index: 9999;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    border: 6px solid var(--coral);
+    box-shadow: 0 0 30px rgba(255, 107, 91, 0.8), inset 0 0 24px rgba(255, 255, 255, 0.6);
+    pointer-events: none;
+    animation: shockwaveExpand 650ms cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+.explosion-particle {
+    position: fixed;
+    z-index: 9999;
+    width: var(--size, 10px);
+    height: var(--size, 10px);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: particleBurst 800ms cubic-bezier(0.15, 0.85, 0.3, 1) forwards;
 }
 
 .submit-rocket {
@@ -814,7 +911,10 @@ button:focus-visible {
     #form-section,
     .header-rocket,
     .submit-rocket,
-    .receipt-rocket {
+    .receipt-rocket,
+    .screen-flash,
+    .screen-shockwave,
+    .explosion-particle {
         display: none !important;
     }
 
@@ -871,7 +971,10 @@ button:focus-visible {
 
     .header-rocket,
     .submit-rocket,
-    .receipt-rocket {
+    .receipt-rocket,
+    .screen-flash,
+    .screen-shockwave,
+    .explosion-particle {
         display: none !important;
     }
 }
